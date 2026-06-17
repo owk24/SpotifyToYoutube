@@ -11,7 +11,7 @@ class YtMusicController:
             str(self.oauth_path),
             oauth_credentials=OAuthCredentials(
                 client_id=os.getenv("YOUTUBE_CLIENT_ID") or str(),
-                client_secret=os.getenv("YOUTUBE_CLIENT_ID") or str()
+                client_secret=os.getenv("YOUTUBE_CLIENT_SECRET") or str()
             )
         )
 
