@@ -1,10 +1,8 @@
 import json
-import os
 from os import listdir
 from os.path import isfile, join
 from pathlib import Path
 
-import asyncio
 import yt_dlp
 from mutagen.mp3 import MP3
 

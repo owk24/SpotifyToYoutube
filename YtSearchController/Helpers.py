@@ -1,12 +1,9 @@
 import json
 import re
-import sys
 
-sys.path.append("./")
 from youtube_search import YoutubeSearch
 
-import Constants.LocaleNames as LocaleNames
-from Constants.LocaleEnum import LocaleEnum
+from Constants.Locale import Locale
 from Constants.Regexes import LOCALE_SONG_TITLE_REGEX
 
 class Helpers:
@@ -18,13 +15,14 @@ class Helpers:
 
     def get_song_locale_from_song(self, yt_song_name):
         yt_match = re.search(LOCALE_SONG_TITLE_REGEX, yt_song_name, re.IGNORECASE)
-        song_locale = LocaleEnum.KOREAN.name
+        song_locale = Locale.KOREAN.name
         if yt_match:
-            language_code = yt_match.group(1)
-            if language_code == LocaleNames.ENGLISH_FULL or language_code == LocaleNames.ENGLISH_PART:
-                song_locale = LocaleEnum.ENGLISH.name
-            elif language_code == LocaleNames.JAPANESE_FULL or language_code == LocaleNames.JAPANESE_PART:
-                song_locale = LocaleEnum.JAPANESE.name
+            # what if match is 
+            language_code = yt_match.group(1).lower()
+            if language_code == Locale.ENGLISH.full_name or language_code == Locale.ENGLISH.abbreviation:
+                song_locale = Locale.ENGLISH.name
+            elif language_code == Locale.JAPANESE.full_name or language_code == Locale.JAPANESE.abbreviation:
+                song_locale = Locale.JAPANESE.name
         
         return song_locale
 

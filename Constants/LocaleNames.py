@@ -1,6 +1,0 @@
-ENGLISH_FULL = "english"
-ENGLISH_PART = "eng"
-JAPANESE_FULL = "japanese"
-JAPANESE_PART = "jap"
-VERSION_FULL = "version"
-VERSION_PART = "ver"
