@@ -225,5 +225,5 @@ browser.json
 oauth.json
 /Data
 /music
-/YtSearchController/Archives
-/YtSearchController/Music
+/YouTubeApiController/Archives
+/YouTubeApiController/Music

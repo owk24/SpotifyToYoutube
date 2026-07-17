@@ -6,7 +6,7 @@ from pathlib import Path
 import yt_dlp
 from mutagen.mp3 import MP3
 
-from YtSearchController.Helpers import Helpers
+from YouTubeApiController.Helpers import Helpers
 
 class YouTubeApiController:
     def __init__(self):
@@ -18,12 +18,16 @@ class YouTubeApiController:
         self.archive_folder_path = self.base_folder / 'Archives'
         self.helpers = Helpers()
 
-    async def get_youtube_links_from_songs(self):
+    async def find_matching_youtube_links(self):
         try:
             with Path('./Data/DataFromSpotify.json').open('r') as file:
                 songs = json.load(file)
-            with Path('./Data/SongsWithUrls.json').open('r') as file:
-                songs_with_urls = json.load(file)
+            songs_with_urls = Path('./Data/SongsWithUrls.json')
+            if songs_with_urls.exists():
+                with songs_with_urls.open('r') as file:
+                    songs_with_urls = json.load(file)
+            else:
+                songs_with_urls = {}
 
             for song_key in songs:
                 song = songs[song_key]
@@ -53,9 +57,9 @@ class YouTubeApiController:
             with Path('./Data/SongsWithUrls.json').open('w') as fp:
                 json.dump(songs_with_urls, fp, indent=4)
 
-            print(f'{self.get_youtube_links_from_songs.__name__} success')
+            print(f'{self.find_matching_youtube_links.__name__} success')
         except Exception as e:
-            print(f'{self.get_youtube_links_from_songs.__name__} failed due to exception: {e}')
+            print(f'{self.find_matching_youtube_links.__name__} failed due to exception: {e}')
 
     async def download_songs(self):
         try:
@@ -139,7 +143,7 @@ class YouTubeApiController:
 
                         if not audio:
                             continue
-
+                        
                         if 'Industry' in audio.tags['TIT2'].text[0]:
                             print(audio)
 
